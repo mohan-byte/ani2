@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{pageTitle}}</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    <div id="app" class="app-layout">
+        <header class="app-header">
+            <div class="nav-container">
+                <h1 onclick="window.location.href='/'" style="cursor:pointer"><i class="fa fa-clapperboard"></i> Assam Animator Editor</h1>
+                <nav class="action-bar">
+                    <button id="new-project" class="btn btn-primary"><i class="fa-solid fa-plus"></i> New</button>
+                    <button id="save-project" class="btn btn-success"><i class="fa-solid fa-save"></i> Save</button>
+                    <button id="load-projects" class="btn btn-secondary"><i class="fa-solid fa-folder-open"></i> Load</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="editor-main">
+            <aside id="asset-panel" class="asset-panel">
+                <h3><i class="fa-solid fa-users"></i> Assets</h3>
+                <div id="character-list" class="asset-list">
+                    <!-- Loaded dynamically via /api/assets -->
+                </div>
+                <h3><i class="fa-solid fa-mountain-sun"></i> Backgrounds</h3>
+                <div id="background-list" class="asset-list">
+                    <!-- Placeholders for specific backgrounds -->
+                    <div class="asset-item select-bg" data-bg-path="/assets/backgrounds/1.jpg" data-bg-name="Tea Garden">
+                        <img src="/assets/backgrounds/1.jpg" alt="BG1"><span>Tea Garden</span>
+                    </div>
+                     <div class="asset-item select-bg" data-bg-path="/assets/backgrounds/2.jpg" data-bg-name="Bihu Stage">
+                        <img src="/assets/backgrounds/2.jpg" alt="BG2"><span>Bihu Stage</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="stage-container">
+                <div id="animation-stage" class="animation-stage">
+                    <p class="stage-guide">Drag characters from the left panel onto the stage.</p>
+                </div>
+
+                <div id="property-panel" class="property-panel">
+                    <h3><i class="fa-solid fa-sliders"></i> Element Properties</h3>
+                    <div id="transform-controls" style="display: none;">
+                        <label>Position X: <input type="range" id="prop-x" min="0" max="1000" value="0"></label>
+                        <label>Rotation: <input type="range" id="prop-rotation" min="-180" max="180" value="0"></label>
+                        <button id="add-keyframe" class="btn btn-action">Set Keyframe</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="timeline-footer">
+            <div class="playback-controls">
+                <button id="play-btn" class="btn btn-action"><i class="fa-solid fa-play"></i> Play</button>
+                <button id="stop-btn" class="btn btn-action"><i class="fa-solid fa-stop"></i> Stop</button>
+                <div class="time-display">Time: <span id="current-time">0.0</span>s / <span id="total-duration">5.0</span>s</div>
+            </div>
+        </footer>
+    </div>
+    
+    <div id="modal-container" class="modal-container"><div class="modal-content"><button class="close-btn">&times;</button><h2 id="modal-title"></h2><div id="modal-body"></div></div></div>
+    <script src="/js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "assam-animation-creator",
+  "version": "1.0.0",
+  "description": "An animation creator application focused on Indian and Assamese characters and culture.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "mongodb",
+    "animation",
+    "assam"
+  ],
+  "author": "Manab",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-handlebars": "^8.0.4",
+    "init": "^0.1.2",
+    "mongoose": "^9.0.1"
+  }
+}

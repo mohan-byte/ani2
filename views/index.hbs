@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - Assam Animation</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script> 
+</head>
+<body>
+    <header class="app-header">
+        <div class="nav-container">
+            <h1 onclick="window.location.href='/'" style="cursor:pointer"><i class="fa fa-clapperboard"></i> Assam Animator</h1>
+            <nav class="nav-links">
+                <div class="dropdown">
+                    <button class="dropbtn">Products <i class="fa fa-caret-down"></i></button>
+                    <div class="dropdown-content">
+                        <a href="/editor">2D Animation Maker</a>
+                        <a href="#">Character Builder</a>
+                        <a href="#">Video Templates</a>
+                    </div>
+                </div>
+                <a href="/">Home</a>
+                <a href="#" id="nav-login" class="nav-link">Login</a>
+                <a href="#" id="nav-register" class="btn-primary">Register</a>
+                <a href="#" id="nav-logout" class="btn-primary" style="display:none;">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-wrapper">
+        <div id="view-container">
+            {{#if (eq page "home")}}
+            <section class="hero-section">
+                <h2 class="animate-in">Create Magic with Indian & Assamese Characters</h2>
+                <p class="animate-in delay-1">The easiest way to animate traditional stories.</p>
+                <div class="gif-container">
+                    <div class="gif-wrapper animate-in delay-2">
+                        <img src="/assets/backgrounds/1.gif" alt="Animation Preview" class="hero-gif">
+                        <p class="gif-caption">Assamese Dance Scene</p>
+                    </div>
+                    <div class="gif-wrapper animate-in delay-3">
+                        <img src="/assets/backgrounds/2.gif" alt="Character Preview" class="hero-gif">
+                        <p class="gif-caption">Bihu Festival Showcase</p>
+                    </div>
+                </div>
+                <a href="#" id="home-start-btn" class="btn-action animate-in delay-4">Start Creating Now</a>
+            </section>
+            {{/if}}
+
+            {{#if (eq page "login")}}
+            <div class="auth-card">
+                <h3>Login</h3>
+                <form id="login-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p id="auth-message" class="error-message"></p>
+                </form>
+            </div>
+            {{/if}}
+
+            {{#if (eq page "register")}}
+            <div class="auth-card">
+                <h3>Register</h3>
+                <form id="register-form">
+                    <input type="text" id="reg-name" placeholder="Full Name" required>
+                    <input type="email" id="reg-email" placeholder="Email" required>
+                    <input type="password" id="reg-password" placeholder="Password (Min 6 chars)" required>
+                    <button type="submit" class="btn-primary">Create Account</button>
+                    <p id="auth-message" class="error-message"></p>
+                </form>
+            </div>
+            {{/if}}
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Assam Animation Studio. All Rights Reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a> | <a href="#">Terms</a> | <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="/js/app-auth.js"></script> 
+    <!-- New script for Homepage Animation -->
+    <script src="/js/app-home.js"></script>
+</body>
+</html>
